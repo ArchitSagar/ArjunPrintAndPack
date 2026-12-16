@@ -68,14 +68,16 @@ button,.btn{white-space:nowrap}
 
 /* hero */
 .hero{background:var(--tint);overflow:clip}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:24px;min-height:min(calc(100svh - 76px),900px);padding-block:16px 24px}
-h1{font-size:clamp(3rem,min(5.8vw,12svh),5.5rem);line-height:.94}
-h1 span{display:block}
+.hero .wrap{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:24px;min-height:min(calc(100svh - 76px),900px);padding-block:16px 24px}
+h1{font-size:clamp(2.75rem,min(5.6vw,13svh),5.75rem);line-height:1}
+h1 span{display:block;white-space:nowrap}
+/* the highlight is wider than its words, and the words stay on the left edge of the column */
+mark{display:inline-block;margin:.08em 0 0 -.16em;padding:.02em .16em .1em;background:var(--orange);color:inherit}
 .lede{font-size:1.25rem;line-height:1.45;max-width:30ch;margin:clamp(16px,3.4svh,28px) 0 clamp(18px,3.8svh,32px);font-weight:450}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
 
 /* the folding carton. 1 unit = --u. Every measure below is a die measure. */
-.bench{--u:clamp(.58px,min(.09vw,calc((100svh - 196px)/490)),1.4px);justify-self:center}
+.bench{--u:clamp(.58px,min(.076vw,calc((100svh - 196px)/490)),1.17px);justify-self:center}
 .sheet{position:relative;width:calc(558*var(--u));height:calc(490*var(--u));perspective:calc(1500*var(--u))}
 .die{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.3}
 .die .cr{stroke-dasharray:7 5}
@@ -170,7 +172,11 @@ form{position:relative;background:var(--white);border-radius:var(--r);padding:cl
 .f [aria-invalid=true]{border-color:var(--alert);border-width:2px;padding:8px 11px}
 .err{color:var(--alert);font-size:.9375rem;font-weight:500;line-height:1.35}.err:empty{display:none}
 .hint{color:var(--ink-2);font-size:.9375rem}
-.go{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.go{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.ok{flex:1 1 300px;display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center}
+.ok input{width:24px;height:24px;margin:0;accent-color:var(--ink);cursor:pointer}
+.ok label{padding-block:6px;font-size:.9375rem;line-height:1.4;font-weight:500;cursor:pointer}.ok label a{font-weight:600;text-underline-offset:.2em}
+.ok .err{grid-column:1/-1}.ok [aria-invalid=true]{outline:3px solid var(--alert);outline-offset:2px}
 .trap{position:absolute;left:-9999px;width:1px;height:1px}
 .btn[disabled]{background:var(--board);color:var(--ink-2);cursor:default;transform:none}
 .say{font-weight:500;padding:14px 16px;border-radius:var(--r);background:var(--tint);color:var(--ink)}.say.bad{background:var(--white);box-shadow:inset 0 0 0 2px var(--alert);color:var(--alert)}.say:empty{display:none}
@@ -182,6 +188,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
 .end{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;margin-top:20px;color:var(--ink-2);font-size:.9375rem;font-weight:500}
 .end span{margin-right:auto}.end a{min-height:44px;display:inline-flex;align-items:center}
 
+@media (min-width:1600px){.bench{margin-right:-90px}}
 @media (max-width:1180px){.grid{grid-template-columns:1fr 1fr}.pic{max-height:none}}
 @media (max-width:860px){
   .top .wrap{height:64px;min-height:0;gap:12px}
@@ -196,6 +203,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
   .panel{flex-direction:column;gap:0;padding:8px var(--gut) 20px;background:var(--white);max-height:100%;overflow-y:auto}
   .nav a:not(.btn){min-height:52px;padding:0 12px;margin:0 -12px;font-size:1.125rem}
   .nav .btn{display:flex;min-height:48px;margin-top:12px}
+  h1{font-size:min(calc((100vw - 40px)/7.6),5rem)}
   .hero .wrap{grid-template-columns:1fr;padding-block:40px 32px;min-height:0;gap:40px}
   .bench{--u:min(.157vw,1.1px)}
   .ft,.brief .wrap,.intro{grid-template-columns:1fr}
@@ -204,7 +212,6 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
   .steps{grid-template-columns:1fr 1fr;gap:12px 24px}
 }
 @media (max-width:600px){
-  h1{font-size:clamp(3rem,16.4vw,4.5rem)}
   .lede{font-size:1.125rem;margin:20px 0 24px}
   .grid{grid-template-columns:1fr;gap:20px}
   .pic{max-height:none}
@@ -231,9 +238,9 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
 <main id="main">
 <section class="hero" aria-labelledby="h1"><div class="wrap">
   <div>
-    <h1 id="h1"><span>Printed</span> <span>cartons</span> <span>for pharma</span></h1>
-    <p class="lede">Folding cartons for tablets, vials, bottles and ampoules, made in Noida.</p>
-    <div class="acts"><a class="btn go1" href="#cartons">Explore carton styles</a><a class="link" href="arjun-print-and-pack-catalogue.pdf" target="_blank" rel="noopener" aria-label="View catalogue PDF, opens in a new tab">View catalogue</a></div>
+    <h1 id="h1"><span>Good medicine</span> <span>deserves</span> <span><mark>a good box</mark></span></h1>
+    <p class="lede">We print and make pharma cartons in Noida, for tablets, vials, bottles and ampoules.</p>
+    <div class="acts"><a class="btn" href="#cartons">Explore carton styles</a><a class="link" href="arjun-print-and-pack-catalogue.pdf" target="_blank" rel="noopener" aria-label="View catalogue PDF, opens in a new tab">View catalogue</a></div>
   </div>
   <div class="bench">
     <div class="sheet" id="sheet" role="img" aria-label="A printed carton shown on its die-line, folding from a flat sheet into a box">
@@ -298,7 +305,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     <div class="f"><label for="q">Quantity</label><input id="q" name="Quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 10,000" aria-describedby="q-e"><p class="err" id="q-e"></p></div>
     <div class="f"><label for="d">Dimensions (mm)</label><input id="d" name="Dimensions (mm)" placeholder="Length × width × height"></div>
     <div class="f w"><label for="t">Notes</label><textarea id="t" name="Notes" placeholder="Artwork, delivery location or timing"></textarea></div>
-    <div class="go w"><button class="btn go1" type="submit" id="send">Send request</button></div>
+    <div class="go w"><div class="ok"><input id="k" name="Consent" type="checkbox" value="Yes" required aria-describedby="k-e"><label for="k">I agree to Arjun Print &amp; Pack contacting me about this request, per the <a href="privacy.html" target="_blank" rel="noopener" aria-label="privacy policy, opens in a new tab">privacy policy</a>.</label><p class="err" id="k-e"></p></div><button class="btn go1" type="submit" id="send">Send request</button></div>
     <p class="say w" id="say" role="status"></p>
   </form>
 </div></section>
@@ -310,7 +317,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     <div><a href="mailto:arjunprintandpack@gmail.com">arjunprintandpack@gmail.com</a><br><a href="tel:+917411451022">+91 74114 51022</a></div>
     <address>101, A-61, Seven Wonder Business Tower<br>Sector 16, Noida, UP 201301, India</address>
   </div>
-  <div class="end"><span>© Arjun Print &amp; Pack</span><a href="arjun-print-and-pack-catalogue.pdf" target="_blank" rel="noopener" aria-label="Catalogue PDF, opens in a new tab">Catalogue PDF</a><a href="#top">Back to top</a></div>
+  <div class="end"><span>© Arjun Print &amp; Pack</span><a href="arjun-print-and-pack-catalogue.pdf" target="_blank" rel="noopener" aria-label="Catalogue PDF, opens in a new tab">Catalogue PDF</a><a href="privacy.html">Privacy policy</a><a href="#top">Back to top</a></div>
 </div></footer>
 <a class="btn wa" href="https://wa.me/917411451022?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20printed%20cartons." target="_blank" rel="noopener" aria-label="WhatsApp us, opens in a new tab"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h14v9.5H9L5.5 17v-3H3zM6.5 8h7M6.5 10.7h4.5"/></svg><span>WhatsApp<span class="us"> us</span></span></a>
 
@@ -375,7 +382,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
   /* Brief */
   var form=$('#form'),say=$('#say'),send=$('#send'),busy=false;
   form.noValidate=true;
-  var msg={n:'Needed: enter your name',e:'Needed: enter an email address, like name@company.com',p:'Needed: tell us what goes inside the carton',q:'Check this: use a whole number, 1 or more'};
+  var msg={k:'Needed: tick the box so we can contact you',n:'Needed: enter your name',e:'Needed: enter an email address, like name@company.com',p:'Needed: tell us what goes inside the carton',q:'Check this: use a whole number, 1 or more'};
   function check(el){
     var out=el.id&&$('#'+el.id+'-e');if(!out)return true;
     var ok=el.validity.valid&&(!el.required||el.value.trim());
@@ -383,12 +390,12 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     if(ok)el.removeAttribute('aria-invalid');else el.setAttribute('aria-invalid','true');
     return ok;
   }
-  form.addEventListener('focusout',function(e){if(e.target.value||e.target.hasAttribute('aria-invalid'))check(e.target)});
+  form.addEventListener('focusout',function(e){if((e.target.type!=='checkbox'&&e.target.value)||e.target.hasAttribute('aria-invalid'))check(e.target)});
   form.addEventListener('input',function(e){if(e.target.hasAttribute('aria-invalid'))check(e.target)});
   function tell(text,bad){say.className='say w'+(bad?' bad':'');say.textContent=text}
   function failed(){
     tell('Your request was not sent. Your details are still here, so you can try again or ',true);
-    var body=[].filter.call(form.elements,function(el){return el.id&&el.name&&el.value.trim()}).map(function(el){return (el.name==='email'?'Email':el.name)+': '+el.value.trim()}).join('\r\n');
+    var body=[].filter.call(form.elements,function(el){return el.id&&el.name&&el.type!=='checkbox'&&el.value.trim()}).map(function(el){return (el.name==='email'?'Email':el.name)+': '+el.value.trim()}).join('\r\n');
     var a=document.createElement('a');
     a.href='mailto:architsagar1606@gmail.com?subject='+encodeURIComponent('Carton quote request')+'&body='+encodeURIComponent(body);
     a.textContent='email it to us';say.appendChild(a);
@@ -398,6 +405,8 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     var bad=[].filter.call(form.elements,function(el){return el.name&&!check(el)});
     if(bad.length){tell('Not sent yet. Fix '+(bad.length===1?'1 field':bad.length+' fields')+' above, then send again.',true);bad[0].focus();return}
     var data={};new FormData(form).forEach(function(v,k){if(k==='_honey'||String(v).trim())data[k]=v});
+    /* the agreement is kept with the request, in the Sheet and in the email */
+    delete data.Consent;data.Notes=(data.Notes?data.Notes+'\n':'')+'Agreed to be contacted: Yes';
     busy=true;send.disabled=true;send.textContent='Sending';
     var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},30000);
     fetch(form.action,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal})
