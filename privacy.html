@@ -12,18 +12,20 @@
   --ink:hsl(var(--h) 66% 10%); --ink-lit:hsl(var(--h) 56% 18%); --ink-2:hsl(var(--h) 24% 31%); --on-ink-2:hsl(var(--h) 38% 80%);
   --white:#fff; --tint:hsl(var(--h) 80% 94%); --board:hsl(var(--h) 26% 91%); --board-2:hsl(var(--h) 12% 83%); --line:hsl(var(--h) 14% 50%); --alert:hsl(var(--h) 95% 28%);
   --ease:cubic-bezier(.22,1,.36,1);
-  --gut:clamp(20px,5vw,80px); --sec:clamp(48px,4.4vw,72px); --r:6px;
+  --gut:clamp(1.25rem,5vw,5rem); --sec:clamp(3rem,4.4vw,4.5rem); --r:.375rem;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white)}
 a{color:inherit;text-underline-offset:.2em;font-weight:600}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
-header{background:var(--tint)}header div,main{max-width:760px;margin:auto;padding-inline:20px}
-header div{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px}
-.logo{font-family:Archivo,sans-serif;display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}.logo svg{width:38px}.logo b{font-size:1.625rem;font-weight:600;letter-spacing:-.03em;font-stretch:108%}.logo span{font-size:.8125rem;font-weight:600;line-height:1.1}
-.back{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-p,li{text-wrap:pretty}a[href^=tel]{white-space:nowrap}@media(max-width:380px){header div{gap:12px}.logo{gap:8px}.logo svg{width:32px}.logo b{font-size:1.375rem}.back{font-size:.9375rem}}
-main{padding-block:56px 80px}h1{font-size:clamp(2.25rem,7vw,3.25rem);line-height:1.05}h1,h2{font-weight:600;letter-spacing:-.03em;font-stretch:112%}
-h2{font-size:1.375rem;letter-spacing:-.015em;line-height:1.25;margin-top:40px}p,ul{margin-top:12px;max-width:66ch}li{margin:6px 0 0 1.2em}.lede{font-size:1.25rem;line-height:1.45;margin-top:20px}.when{color:var(--ink-2);font-weight:500}
+header{background:var(--tint)}header div,main{max-width:47.5rem;margin:auto;padding-inline:1.25rem}
+header div{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;min-height:4.75rem}
+.logo{font-family:Archivo,sans-serif;display:flex;align-items:center;gap:.75rem;text-decoration:none;line-height:1}.logo svg{width:2.375rem}.logo b{font-size:1.625rem;font-weight:600;letter-spacing:-.03em;font-stretch:108%}.logo span{font-size:.8125rem;font-weight:600;line-height:1.1}
+.back{display:inline-flex;align-items:center;min-height:2.75rem;white-space:nowrap}
+p,li{text-wrap:pretty}a[href^=tel]{white-space:nowrap}@media(max-width:380px){header div{gap:.75rem}.logo{gap:.5rem}.logo svg{width:2rem}.logo b{font-size:1.375rem}.back{font-size:.9375rem}}
+main{padding-block:3.5rem 5rem}h1{font-size:clamp(2.25rem,7vw,3.25rem);line-height:1.05}h1,h2{font-weight:600;letter-spacing:-.03em;font-stretch:112%}
+h2{font-size:1.375rem;letter-spacing:-.015em;line-height:1.25;margin-top:2.5rem}p,ul{margin-top:.75rem;max-width:66ch}li{margin:.375rem 0 0 1.2em}.lede{font-size:1.25rem;line-height:1.45;margin-top:1.25rem}.when{color:var(--ink-2);font-weight:500}
+/* Big screens: one scale for everything, so the laptop layout grows with the window instead of leaving empty sides. */
+@media (min-width:1441px){html{font-size:max(100%,min(1.111vw,2.25svh))}}
 </style></head><body>
 <header><div><a class="logo" href="./" aria-label="Arjun Print &amp; Pack home">
     <svg viewBox="0 0 92 72.4" aria-hidden="true"><path style="fill:var(--orange)" d="M34.5 0h23L92 72.4H69L49.5 31.4 46 24.2 23 72.4H0zM46 44.1l13.6 28.3h-27z"/><path style="fill:var(--orange-fold)" d="M57.5 0 64 13.9 49.5 31.4 46 24.2z"/></svg>
