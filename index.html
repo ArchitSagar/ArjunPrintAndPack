@@ -286,8 +286,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     <h2 id="h-br">What are you packing?</h2>
     <div class="reach"><a href="mailto:arjunprintandpack@gmail.com"><span>Email us</span><b>arjunprintandpack@gmail.com</b></a><a href="tel:+917411451022"><span>Call us</span><b>+91 74114 51022</b></a></div>
   </div>
-  <form id="form" action="https://formsubmit.co/architsagar1603@gmail.com" method="POST" aria-label="Request a quote">
-    <input type="hidden" name="_subject" value="New carton quote request"><input type="hidden" name="_template" value="table">
+  <form id="form" action="https://script.google.com/macros/s/AKfycbxvdwrP-Dk1G9mFMgSK1Y0IvGNiGVVqVfXbj-oEi8Oz-JRIAVYVhZ_QYeqIsUjS0dBYJg/exec" method="POST" aria-label="Request a quote">
     <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="f"><label for="n">Name <em>(required)</em></label><input id="n" name="Name" autocomplete="name" required aria-describedby="n-e"><p class="err" id="n-e"></p></div>
     <div class="f"><label for="e">Email <em>(required)</em></label><input id="e" name="email" type="email" autocomplete="email" required aria-describedby="e-e"><p class="err" id="e-e"></p></div>
@@ -384,7 +383,7 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     tell('Your request was not sent. Your details are still here, so you can try again or ',true);
     var body=[].filter.call(form.elements,function(el){return el.id&&el.name&&el.value.trim()}).map(function(el){return (el.name==='email'?'Email':el.name)+': '+el.value.trim()}).join('\r\n');
     var a=document.createElement('a');
-    a.href='mailto:'+form.action.split('/').pop()+'?subject='+encodeURIComponent('Carton quote request')+'&body='+encodeURIComponent(body);
+    a.href='mailto:architsagar1606@gmail.com?subject='+encodeURIComponent('Carton quote request')+'&body='+encodeURIComponent(body);
     a.textContent='email it to us';say.appendChild(a);
   }
   form.addEventListener('submit',function(e){
@@ -392,10 +391,9 @@ footer{padding-block:36px 16px;font-size:.9375rem;font-weight:500}
     var bad=[].filter.call(form.elements,function(el){return el.name&&!check(el)});
     if(bad.length){tell('Not sent yet. Fix '+(bad.length===1?'1 field':bad.length+' fields')+' above, then send again.',true);bad[0].focus();return}
     var data={};new FormData(form).forEach(function(v,k){if(k==='_honey'||String(v).trim())data[k]=v});
-    data._subject='New carton quote request: '+data.Product;
     busy=true;send.disabled=true;send.textContent='Sending';
-    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},20000);
-    fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal})
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},30000);
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status)})})
       .then(function(){var to=data.email;form.reset();tell('Request sent. We will reply to '+to+'.')})
       .catch(function(err){console.error('Quote form:',err.message);failed()})
