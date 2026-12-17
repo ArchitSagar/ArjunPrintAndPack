@@ -20,7 +20,7 @@
   --h:16; /* every shade on the page uses this one hue */
   --orange:hsl(var(--h) 100% 53%); --orange-lit:hsl(var(--h) 100% 61%); --orange-fold:hsl(var(--h) 100% 41%); --orange-side:hsl(var(--h) 92% 49%); --orange-deep:hsl(var(--h) 100% 33%);
   --ink:hsl(var(--h) 66% 10%); --ink-lit:hsl(var(--h) 56% 18%); --ink-2:hsl(var(--h) 24% 31%); --on-ink-2:hsl(var(--h) 38% 80%);
-  --white:#fff; --tint:hsl(var(--h) 4% 94%); --board:hsl(var(--h) 4% 94%); --board-2:hsl(var(--h) 12% 83%); --line:hsl(var(--h) 14% 50%); --alert:hsl(var(--h) 95% 28%);
+  --white:#fff; --tint:hsl(var(--h) 4% 94%); --board:hsl(var(--h) 4% 87%); --board-2:hsl(var(--h) 12% 83%); --line:hsl(var(--h) 14% 50%); --alert:hsl(var(--h) 95% 28%);
   --ease:cubic-bezier(.22,1,.36,1);
   --gut:clamp(1.25rem,5vw,5rem); --sec:clamp(3rem,4.4vw,4.5rem); --r:.375rem;
 }
@@ -139,7 +139,7 @@ h1 span{display:block;white-space:nowrap}
 .st .link{justify-self:start;align-self:start;font-size:.9375rem;min-height:2.75rem;margin-top:0}
 
 /* print run */
-.lab{background:var(--board);padding-block:2rem}
+.lab{background:var(--tint);padding-block:2rem}
 .lab .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem clamp(1.5rem,4vw,3.5rem);align-items:center}
 .lab img{width:100%;height:clamp(11.25rem,32svh,16.25rem);object-fit:cover;border-radius:var(--r);display:block}
 .lab h2{font-size:clamp(1.625rem,2.3vw,2.125rem)}.lab p{margin:.625rem 0 .5rem;line-height:1.5;max-width:52ch}.lab .link+.link{margin-left:1.125rem}
