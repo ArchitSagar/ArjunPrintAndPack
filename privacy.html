@@ -26,33 +26,33 @@ main{padding-block:3.5rem 5rem}h1{font-size:clamp(2.25rem,7vw,3.25rem);line-heig
 h2{font-size:1.375rem;letter-spacing:-.015em;line-height:1.25;margin-top:2.5rem}p,ul{margin-top:.75rem;max-width:66ch}li{margin:.375rem 0 0 1.2em}.lede{font-size:1.25rem;line-height:1.45;margin-top:1.25rem}.when{color:var(--ink-2);font-weight:500}
 /* Big screens: one scale for everything, so the laptop layout grows with the window instead of leaving empty sides. */
 @media (min-width:1441px){html{font-size:max(100%,min(1.111vw,2.25svh))}}
+
+header div,main{max-width:90rem;padding-inline:clamp(20px,5vw,5rem)}
+main{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,6vw,6rem);align-items:start;padding-block:clamp(2.5rem,5vw,4.5rem) 5rem}
+.in{position:sticky;top:2.5rem}.in h1{font-size:clamp(2.5rem,4.6vw,4.25rem)}.in .lede{max-width:32ch}
+.all{display:grid;gap:2.5rem}.all section{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:.5rem 2rem;align-items:start}
+.all h2{margin:0}.all section>div>:first-child{margin-top:0}.all section>div>ul:first-child li:first-child{margin-top:0}
+@media (max-width:1100px){.all section{grid-template-columns:1fr}}
+@media (max-width:760px){main{grid-template-columns:1fr;gap:2.5rem}.in{position:static}}
 </style></head><body>
 <header><div><a class="logo" href="./" aria-label="Arjun Print &amp; Pack home">
     <svg viewBox="0 0 92 72.4" aria-hidden="true"><path style="fill:var(--orange)" d="M34.5 0h23L92 72.4H69L49.5 31.4 46 24.2 23 72.4H0zM46 44.1l13.6 28.3h-27z"/><path style="fill:var(--orange-fold)" d="M57.5 0 64 13.9 49.5 31.4 46 24.2z"/></svg>
     <b>Arjun</b><span>Print<br>&amp; Pack</span></a><a class="back" href="./#brief">Back to the form</a></div></header>
-<main>
-<h1>Privacy policy</h1>
+<main><div class="in"><h1>Privacy policy</h1>
 <p class="lede">We use what you send us to answer your request and make your cartons. We do not sell it, and we do not use it for advertising.</p>
-<p class="when">Last updated 17 December 2026</p>
-<h2>Who we are</h2>
-<p>Arjun Print &amp; Pack, 101, A-61, Seven Wonder Business Tower, Sector 16, Noida, UP 201301, India. CIN U17021UP2025OPC228711.</p>
-<h2>What we collect</h2>
-<ul><li><b>From the quote form:</b> your name, email address, product, carton format, quantity, dimensions and notes, with the date and time you sent them.</li>
+<p class="when">Last updated 17 December 2026</p></div>
+<div class="all">
+<section><h2>Who we are</h2><div><p>Arjun Print &amp; Pack, 101, A-61, Seven Wonder Business Tower, Sector 16, Noida, UP 201301, India. CIN U17021UP2025OPC228711.</p></div></section>
+<section><h2>What we collect</h2><div><ul><li><b>From the quote form:</b> your name, email address, product, carton format, quantity, dimensions and notes, with the date and time you sent them.</li>
 <li><b>If you email, call or message us on WhatsApp:</b> your contact details and what you tell us.</li></ul>
-<p>Please do not send patient information or other people’s personal details.</p>
-<h2>Why we use it</h2>
-<ul><li>To reply to you and prepare your quote.</li><li>To make and deliver your order, if you place one.</li></ul>
-<p>We ask for your agreement on the form before you send it. If we want to use your details for anything else, we will ask you first.</p>
-<h2>Where it is kept</h2>
-<p>Form requests are saved in our Google Sheet and sent to our Gmail inbox. Google stores this for us and may keep it on servers outside India. Messages you send on WhatsApp are also covered by WhatsApp’s own privacy policy.</p>
-<p>This website is hosted by GitHub, which may record visitors’ IP addresses for security. We do not set cookies or use tracking tools on this website.</p>
-<h2>Who can see it</h2>
-<p>Only the people at Arjun Print &amp; Pack who work on your request. We share details outside the company only when it is needed to deliver your order, or when the law requires it.</p>
-<h2>How long we keep it</h2>
-<p>We delete a request 12 months after our last contact with you. If you place an order, we keep the order records for as long as tax and company law requires.</p>
-<h2>Your choices</h2>
-<p>You can ask us to show you, correct or delete the details we hold about you. You can also withdraw your agreement at any time, and we will stop contacting you about the request.</p>
-<p>Email <a href="mailto:arjunprintandpack@gmail.com?subject=Privacy%20request">arjunprintandpack@gmail.com</a> with the subject “Privacy request”, or call <a href="tel:+917411451022">+91 74114 51022</a>. If we do not resolve your concern, you can complain to the Data Protection Board of India.</p>
-<h2>Changes to this policy</h2>
-<p>If we change how we use your details, we will update this page and the date at the top.</p>
-</main></body></html>
+<p>Please do not send patient information or other people’s personal details.</p></div></section>
+<section><h2>Why we use it</h2><div><ul><li>To reply to you and prepare your quote.</li><li>To make and deliver your order, if you place one.</li></ul>
+<p>We ask for your agreement on the form before you send it. If we want to use your details for anything else, we will ask you first.</p></div></section>
+<section><h2>Where it is kept</h2><div><p>Form requests are saved in our Google Sheet and sent to our Gmail inbox. Google stores this for us and may keep it on servers outside India. Messages you send on WhatsApp are also covered by WhatsApp’s own privacy policy.</p>
+<p>This website is hosted by GitHub, which may record visitors’ IP addresses for security. We do not set cookies or use tracking tools on this website.</p></div></section>
+<section><h2>Who can see it</h2><div><p>Only the people at Arjun Print &amp; Pack who work on your request. We share details outside the company only when it is needed to deliver your order, or when the law requires it.</p></div></section>
+<section><h2>How long we keep it</h2><div><p>We delete a request 12 months after our last contact with you. If you place an order, we keep the order records for as long as tax and company law requires.</p></div></section>
+<section><h2>Your choices</h2><div><p>You can ask us to show you, correct or delete the details we hold about you. You can also withdraw your agreement at any time, and we will stop contacting you about the request.</p>
+<p>Email <a href="mailto:arjunprintandpack@gmail.com?subject=Privacy%20request">arjunprintandpack@gmail.com</a> with the subject “Privacy request”, or call <a href="tel:+917411451022">+91 74114 51022</a>. If we do not resolve your concern, you can complain to the Data Protection Board of India.</p></div></section>
+<section><h2>Changes to this policy</h2><div><p>If we change how we use your details, we will update this page and the date at the top.</p></div></section>
+</div></main></body></html>
